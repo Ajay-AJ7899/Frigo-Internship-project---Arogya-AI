@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 25% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 225 20% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 225 20% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 185 100% 50%;
+    --primary-foreground: 225 25% 6%;
+
+    --secondary: 280 100% 65%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 225 15% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 330 100% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 225 15% 18%;
+    --input: 225 15% 18%;
+    --ring: 185 100% 50%;
+
+    --radius: 0.75rem;
+
+    --neon-cyan: 185 100% 50%;
+    --neon-magenta: 330 100% 60%;
+    --neon-violet: 280 100% 65%;
+    --neon-green: 150 100% 50%;
+    --neon-orange: 25 100% 55%;
+
+    --glass-bg: 225 20% 12%;
+    --glass-border: 225 15% 22%;
+
+    --sidebar-background: 225 20% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 225 25% 6%;
+    --sidebar-accent: 225 15% 15%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 225 15% 18%;
+    --sidebar-ring: 185 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass/40 backdrop-blur-xl border border-glass-border/30 shadow-lg;
+  }
+
+  .glass-strong {
+    @apply bg-glass/60 backdrop-blur-2xl border border-glass-border/40 shadow-xl;
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.3),
+                0 0 40px hsl(var(--neon-cyan) / 0.1),
+                inset 0 0 20px hsl(var(--neon-cyan) / 0.05);
+  }
+
+  .neon-glow-magenta {
+    box-shadow: 0 0 20px hsl(var(--neon-magenta) / 0.3),
+                0 0 40px hsl(var(--neon-magenta) / 0.1),
+                inset 0 0 20px hsl(var(--neon-magenta) / 0.05);
+  }
+
+  .neon-glow-violet {
+    box-shadow: 0 0 20px hsl(var(--neon-violet) / 0.3),
+                0 0 40px hsl(var(--neon-violet) / 0.1),
+                inset 0 0 20px hsl(var(--neon-violet) / 0.05);
+  }
+
+  .neon-text-cyan {
+    color: hsl(var(--neon-cyan));
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.5),
+                 0 0 20px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .neon-text-magenta {
+    color: hsl(var(--neon-magenta));
+    text-shadow: 0 0 10px hsl(var(--neon-magenta) / 0.5),
+                 0 0 20px hsl(var(--neon-magenta) / 0.3);
+  }
+
+  .card-3d {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+    transition: transform 0.4s ease;
+  }
+
+  .card-3d:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) translateY(-8px);
+  }
+
+  .gradient-mesh {
+    background:
+      radial-gradient(at 20% 30%, hsl(var(--neon-cyan) / 0.08) 0%, transparent 50%),
+      radial-gradient(at 80% 70%, hsl(var(--neon-magenta) / 0.06) 0%, transparent 50%),
+      radial-gradient(at 50% 50%, hsl(var(--neon-violet) / 0.04) 0%, transparent 50%);
+  }
+
+  .priority-critical {
+    @apply border-l-4;
+    border-left-color: hsl(var(--destructive));
+    background: hsl(var(--destructive) / 0.08);
+  }
+
+  .priority-high {
+    @apply border-l-4;
+    border-left-color: hsl(var(--neon-orange));
+    background: hsl(25 100% 55% / 0.08);
+  }
+
+  .priority-normal {
+    @apply border-l-4;
+    border-left-color: hsl(var(--neon-green));
+    background: hsl(var(--neon-green) / 0.05);
+  }
+
+  .scan-line {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsl(var(--neon-cyan) / 0.03) 50%,
+      transparent 100%
+    );
+    animation: scan 3s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  @keyframes pulse-neon {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .animate-pulse-neon {
+    animation: pulse-neon 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+}
